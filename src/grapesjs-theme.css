@@ -1,0 +1,109 @@
+/* Re-themes GrapesJS's default skin (built on CSS custom properties since
+   v0.23) to match this app's dark, modern chrome instead of fighting its
+   markup with one-off class overrides. */
+.gjs-editor {
+  /* --gjs-secondary-color is GrapesJS's base TEXT/ICON color (applied via a
+     "two-color" class on the editor root and inherited by everything below
+     it — block labels, panel icons, etc.), not a background tone. It must
+     stay light against our dark --gjs-primary-color panel background. */
+  --gjs-primary-color: #1a1c22; /* panel backgrounds */
+  --gjs-secondary-color: #c8cad3; /* base text/icon color (inherited editor-wide) */
+  --gjs-tertiary-color: #7c3aed; /* accent (hover/active) */
+  --gjs-quaternary-color: #a78bfa; /* accent, lighter (selected states) */
+  --gjs-font-color: #9a9ca8;
+  --gjs-font-color-active: #f4f4f6;
+  --gjs-color-highlight: #8b5cf6;
+  --gjs-main-dark-color: rgba(0, 0, 0, 0.3);
+  --gjs-secondary-dark-color: rgba(255, 255, 255, 0.03);
+  --gjs-main-light-color: rgba(124, 58, 237, 0.16);
+  --gjs-secondary-light-color: rgba(255, 255, 255, 0.08);
+  --gjs-light-border: rgba(255, 255, 255, 0.07);
+  --gjs-arrow-color: rgba(255, 255, 255, 0.45);
+  --gjs-main-font: inherit;
+  --gjs-font-size: 12.5px;
+  --gjs-canvas-bg-main: #363a45;
+  --gjs-canvas-top: 34px; /* matches the shrunk top panel height below */
+  /* --gjs-left-width is intentionally NOT set here — it's declared on
+     .workspace (index.css) and inherits down, so the drag-resize handle
+     (a sibling of this editor root, also under .workspace) can read the
+     same value GrapesJS uses for its own panel width. */
+}
+
+.gjs-cv-canvas {
+  background-color: var(--gjs-canvas-bg-main);
+}
+
+/* Smaller block cards: default GrapesJS blocks are big square tiles
+   (90px min-height, 1em padding, 54px icons) — this fits noticeably more
+   into the same panel width. */
+.gjs-block {
+  width: 47%;
+  min-height: 56px;
+  padding: 0.5em 0.4em;
+  margin: 3px 1.5%;
+  border-radius: 7px;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.gjs-block:hover {
+  transform: translateY(-1px);
+}
+
+.gjs-block__media {
+  margin-bottom: 4px;
+}
+
+.gjs-block__media svg,
+.gjs-block-svg {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+.gjs-block-label {
+  font-size: 9.5px;
+}
+
+/* Smaller top panel buttons (device switch, undo/redo, code view, etc.) */
+.gjs-pn-btn {
+  border-radius: 5px;
+  min-width: 24px;
+  min-height: 24px;
+  font-size: 15px;
+  padding: 3px;
+  margin-right: 3px;
+}
+
+.gjs-pn-panels {
+  padding: 2px 6px;
+}
+
+/* Default reserves 42px for the paint/settings/layers/blocks icon row above
+   it — that row is now shorter (smaller .gjs-pn-btn), so shrink to match. */
+.gjs-pn-views-container {
+  padding-top: 32px;
+}
+
+.gjs-layer-title {
+  border-radius: 6px;
+}
+
+.gjs-sm-sector-title,
+.gjs-block-category .gjs-title,
+.gjs-trait-category .gjs-title {
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-size: 10.5px;
+}
+
+/* Scrollbars inside the dark panels */
+.gjs-editor ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.gjs-editor ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+}
+.gjs-editor ::-webkit-scrollbar-track {
+  background: transparent;
+}
